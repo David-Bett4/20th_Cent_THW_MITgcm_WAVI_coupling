@@ -1,0 +1,192 @@
+# ====================
+# | Model parameters |
+# ====================
+#
+# Continuous equation parameters
+&PARM01
+
+ Tref = 92*1.0,
+ Sref = 92*34.7,
+# viscAz=1.E-5,
+# viscAh=0.0, #default value
+ viscAh=0.0,
+# viscAhReMax=2,
+ viscAr=1.E-4,
+# viscAr=1.E-4, #recent 
+ viscC2leith=1.0,
+ viscC2leithD=1.0,
+# viscAhGridMax = 1.0,
+# diffKhT=1.0,
+ diffKhT=0.0,
+# diffKrT=5.E-5,
+ diffKrT=1.E-5,
+# diffKhS=1.0,
+ diffKhS=0.0,
+# diffKrS=5.E-5,
+ diffKrS=1.E-5,
+ no_slip_sides=.false.,
+ no_slip_bottom=.false.,
+ bottomDragQuadratic=2.5E-3,
+ eosType = 'MDJWF',
+# eosType = 'LINEAR',
+# tempImplVertAdv=.true.,
+# saltImplVertAdv=.true., 
+# tAlpha = 3.733E-5,
+# sBeta  = 7.8434E-4,
+ rhoNil=1027.51,
+ HeatCapacity_cp = 3974.0,
+ rhoConst=1027.51,
+ gravity=9.81,
+ gBaro=9.81,
+ convertFW2Salt = -1,
+ useRealFreshWaterFlux = .TRUE.,
+#
+ selectCoriMap=0,
+ f0=-1.4e-4,
+ beta=0.0,
+# no_slip_sides=.FALSE.,
+# no_slip_bottom=.FALSE.,
+ implicitDiffusion = .TRUE.,
+ implicitViscosity = .TRUE.,
+ rigidLid=.FALSE.,
+ implicitFreeSurface=.TRUE.,
+ nonlinFreeSurf=4,
+ exactConserv=.TRUE.,
+ useCDScheme = .FALSE.,
+ nonHydrostatic=.FALSE.,
+# hFacMin=0.0125,
+# hFacMin=0.05,
+#### hFacMin=0.1,
+  hFacMin=0.01,
+# hFacMin=0.125,
+# hFacMin=0.2,
+# hFacInf=0.0125,
+# hFacInf=0.01,
+# hFacInf=0.04,
+# hFacInf=0.08,
+# hFacInf=0.005,
+ hFacInf=0.008,
+# hFacInf=0.1,
+ hFacSup=2.0,
+ staggerTimeStep = .TRUE.,
+ tempAdvScheme = 77,
+ saltAdvScheme = 77,
+ vectorInvariantMomentum = .true.,
+ useSingleCPUio = .TRUE.,
+ readBinaryPrec=64,
+ bottomVisc_pCell=.TRUE.,
+ selectImplicitDrag=2,
+ selectBotDragQuadr=2,
+# writeBinaryPrec=64,
+ &
+
+# Elliptic solver parameters
+ &PARM02
+ cg2dMaxIters=1000,
+# cg2dTargetResidual=1.E-7,
+ cg2dTargetResidual=1.E-7,
+ cg3dMaxIters=400,
+# cg3dTargetResidual=1.E-12,
+# cg3dTargetResidual=1.E-7,
+ cg3dTargetResidual=1.E-7,
+# cg2dMinColumnEps=2,
+# cg2dMinColumnEps=3,
+# cg2dMinColumnEps=4,
+ cg2dMinColumnEps=4,
+# cg2dMinColumnEps=40,
+# cg2dMinColumnEps=10,
+#  pReleaseVisc=20,
+ pReleaseVisc=60,
+# pReleaseVisc=120,
+# pReleaseVisc=2,
+# pReleaseVisc=0.2, 
+# pReleaseVisc=0.02,
+# thincolDamp=1.,
+# thincolDamp=2.,
+# thincolDamp=40.,
+# thincolDamp=10.,
+ thincolDamp=20.,
+# thincolDamp=40.,
+# thincolDamp=5., 
+ &
+
+# Time stepping parameters
+ &PARM03
+#
+ niter0=0,
+ ntimesteps=12960,
+# niter0=20592,
+# endTime=800.0,
+# endTime=42000.0,
+# 1 day
+# endTime=86400.0,
+# 5 days
+#  endTime=432000.0,
+# 10 days
+# endTime=864000.0,
+# 30 days
+# endTime=2592000.0,
+# 90 days
+# endTime=7776000.0,
+# 180 days
+# endTime=15552000.0,
+# 300 days
+# endTime=25920000,
+# 360 days
+# endTime=31104000.0,
+# 2*360 days
+# endTime=62208000.0,
+# 5*360 days
+# endTime=155520000.0,
+# 10*360 days
+# endTime=311040000.0,
+# 60*360 days
+# endTime=1866240000.0,
+#
+ deltaT=unset,
+# deltaTtracer=unset,
+ abEps=0.1,
+ cAdjFreq = 0, 
+# tauCD = 400000.,
+#
+# pChkptFreq=2592000.0,
+ pChkptFreq=86400.0,
+ pickupStrictlyMatch=.TRUE.,
+# pickupSuff='ckptA',
+# 1 day
+# chkptFreq=86400.0,
+# 30 days
+ chkptFreq=2592000.0,
+#
+ dumpFreq=0.0,
+ dumpInitAndLast=.false.,
+ taveFreq=0.0,
+# delta T
+# monitorFreq=3600.,
+# 30 days
+ monitorFreq=0.0,
+ monitorSelect=1,
+# for time dependent open boundary conditions, activate the following 3 lines:
+#  periodicExternalForcing=.TRUE., 
+#  externForcingPeriod=2592000.,
+#  externForcingCycle =31104000.,
+ &
+
+# Gridding parameters
+ &PARM04
+ usingCartesianGrid=.TRUE.,
+# usingSphericalPolarGrid=.TRUE.,
+ delX=280*2000.0,
+ delY=189*2000.0,
+ delR=92*20.0,
+# xgOrigin = -2818500.,
+# ygOrigin = -2419500.,
+ &
+
+# Input datasets
+ &PARM05
+ bathyFile='BATHY_ASr_wn_05_WAVI_large_2km_Bedmachine_V3_PROTECT.bin',
+ hydrogThetaFile='temp_init_idealised_900_thick_run652_sp.bin',
+ hydrogSaltFile='salt_init_idealised_900_thick_run652_sp.bin',
+ pSurfInitFile='etainit_ASr_coup_4_1m_WAVI_MDJWF_large_2km_Bedmachine_V3_PROTECT_360_652.round.bin',
+ &
